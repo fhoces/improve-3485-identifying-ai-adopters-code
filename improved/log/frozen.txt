@@ -1,0 +1,33 @@
+Frozen note, study 3485, "Identifying and characterising AI adopters: A novel approach based on big data" (Calvino, Samek, Squicciarini, Morris, OECD STI Working Paper 2022/06).
+Clock (date, as printed): Mon Dec 28 16:24:48 PST 2026
+
+Route: 3 (key data private, method described in detail). Code of ours from the records the authors describe to the main number, tested on made-up files only. Level sought: 4, mark "our code, never run on the authors' data".
+
+Main number: Figure 4.1 (p.26), share of all UK AI adopters by broad sector, 2019. Printed in the text: about 40% Information and Communication (ISIC 58-63), about 21% Professional and Scientific (69-75). Pie labels: Manufacturing 9, Wholesale and Retail 5, Information and Communication 40, Finance and Insurance 6, Professional and Scientific 21, Administrative and Real Estate 15, Other industries 5 (read by eye from the figure). The count behind the figure is not printed.
+Match rule (if ever run on the authors' data): each share rounds to the printed whole percent; same order of sectors.
+This target will never be checked here: the inputs are private or for purchase (GlassAI web-reading file given to the OECD; Lightcast postings; OECD STI Micro-data Lab IP database built on PATSTAT; Orbis 2.2020 of Bureau van Dijk). No target goes in code/.
+
+Inputs (all private; made-up stand-ins in test/ only):
+- IPR file: AI-related UK patent and trademark applicants (STI Micro-data Lab, July 2020), as the OECD delivers it, already flagged AI (p.20-21, p.49).
+- GlassAI file: AI-active UK entities found by web reading in 2020 (January 2021 delivery): name, website, company number (missing about 9%), postcode (missing about 4%), sector, entity type (p.21, p.50).
+- Lightcast postings, UK, 2012-20 (February 2021): employer name (blank for about half of AI postings), date, skills, postcode, industry (p.21, p.50-51).
+- Orbis 2.2020 UK accounts: id, name, company number, postcode, NACE Rev.2 4-digit, consolidation code, year, employees, turnover, incorporation date (p.22, p.51-52).
+- AI keyword list: Baruffaldi et al. (2020), Annex Table C.1 (public OECD paper, p.66 there). Read from a file, never typed. Not fetched here (oecd.org refuses the script); a made-up list in the tests.
+
+Steps and choices (place in the paper; default; why):
+1. Adopter rule (p.21): AI patent or trademark in the period; at least one AI job posting 2012-20; AI keywords on the website at the time of web reading. Printed. MIN_AI_POSTINGS=1, POSTING_YEARS=2012-2020.
+2. AI posting (p.50, fn 47): a posting whose skills include Baruffaldi keywords, by the "conservative approach" of Squicciarini and Nachtigall (2021), not printed here. Switch MIN_AI_SKILLS_PER_POSTING, default 2 (our reading of "conservative"; 1 is the plain reading of p.50). Least sure of this.
+3. Postings with blank employer name dropped (p.52). Printed.
+4. Universities and individuals dropped "as much as possible" (p.24, p.49, p.51): switch UNIVERSITY_WORDS (university, college, institute of technology) and GlassAI entity type; individuals: IPR applicant type when present.
+5. Name harmonisation (p.52-53): lower case, punctuation removed, legal forms removed (Imalinker dictionaries are not public): switch LEGAL_FORMS (ltd, limited, plc, llp, inc, co, company, group, holdings, uk).
+6. Orbis duplicate accounts (p.52): keep unconsolidated first (U1, U2, then C1, C2, then others). Printed by reference to Bajgar et al. (2020).
+7. Matching (p.23, p.52-53): GlassAI by company number first; then exact harmonised name; then Jaro-Winkler on harmonised names at or above JW_THRESHOLD, default 0.95 (not printed: "high score thresholds"). Switch USE_FUZZY, default on.
+8. Multiple matches (p.53): keep candidates with postcode and sector match and some Orbis information; else postcode or sector match. POSTCODE_LEVEL default full postcode; SECTOR_LEVEL default NACE section. Still multiple: excluded (p.24, printed).
+9. Groups, mutually exclusive (p.21): innovation, then core business, then talent. Printed.
+10. Filters (p.24-25): NACE divisions 5 to 82 (printed); an Orbis record for 2019 (printed); sector is the 2019 NACE 4-digit code (Figure 4.1 note).
+11. Broad sectors (Figure 4.1 legend and note): C Manufacturing; G Wholesale and Retail; J Information and Communication; K Finance and Insurance; M Professional and Scientific; L and N Administrative and Real Estate; B, D, E, F, H, I Other industries. Only "Other industries" is spelled out; the pairing of L with N is read from the label.
+
+Tests that must fail (planted in test copies): multiple matches kept; NACE filter left out; a firm in two sources counted twice; consolidated account kept over unconsolidated; postings with blank employer kept as one employer.
+Seen of the result before this note: only the printed figure. No run on any data.
+
+Added Mon Dec 28 16:27:24 PST 2026 (forgotten in the note above, before any real data, none ever seen): fuzzy candidates are limited to Orbis names with the same first two letters (speed on millions of Orbis names; not in the paper). A skill counts as AI when its text equals a keyword, case ignored (p.50 does not say how skills meet keywords).

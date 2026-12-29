@@ -1,0 +1,21 @@
+switch	default	other values	place in the paper	printed or ours
+MIN_AI_POSTINGS	1	-	p.21	printed
+POSTING_YEARS	2012-2020	-	p.21	printed
+KEYWORDS	Annex Table C.1 of Baruffaldi et al. (2020), read from their PDF, one group per cell	-	footnote 9, p.50	printed in the cited paper
+POSTING_RULE	two_groups (two AI skills whose keywords are in two different groups)	two_skills, one_skill	footnote 47 (Squicciarini and Nachtigall 2021, pages 16-17 there; their cap of one software skill cannot be applied, the software list is not public)	printed in the cited paper, in part
+KEYWORD_MATCH	phrase (whole words inside the cleaned skill name)	exact	not stated (Squicciarini and Nachtigall 2021, p.26)	ours
+UNIVERSITY_WORDS	university, college, school, institute of technology	-	p.53 ("such as university, college and school"); the last term ours	printed in part
+INDIVIDUAL_COMMA_PATTERN	on (also the applicant type when the file has one)	off	p.53 ("surname comma first name")	printed
+LEGAL_FORMS	ltd, limited, plc, llp, inc, co, company, group, holdings, uk	-	p.52 (Imalinker dictionaries not public)	ours
+CONSOLIDATION_PRIORITY	U1, U2, C1, C2	-	p.52 (by Bajgar et al. 2020)	printed in part
+company number first (GlassAI)	on	-	p.23, p.53	printed
+USE_FUZZY	on	off	p.52-53	printed in part
+JW_THRESHOLD	0.95	any value	p.52 ("high score thresholds")	ours
+fuzzy candidates blocked by first two letters	on	-	none (speed on Orbis)	ours
+POSTCODE_LEVEL	full	outward	p.53	ours
+SECTOR_LEVEL	NACE section	division	p.53	ours
+DROP_REMAINING_MULTIPLE	on	off (p.24 robustness)	p.24	printed
+GROUP_ORDER	innovation, core, talent	-	p.21	printed
+NACE_DIVISIONS	5-82	-	p.24	printed
+YEAR	2019 (sector from the 2019 NACE code)	-	p.25, Figure 4.1 note	printed
+BROAD_SECTOR	C; G; J; K; M; L with N; B, D, E, F, H, I as other	-	Figure 4.1 legend and note	printed in part (L with N read from the label; no other reading is left, since the seven groups cover NACE divisions 5 to 82 and the note spells out the other industries)

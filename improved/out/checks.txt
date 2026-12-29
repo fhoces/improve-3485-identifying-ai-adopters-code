@@ -1,0 +1,20 @@
+Checks on made-up files only (no data of the authors).
+PASSED	default run: adopters by broad sector	got {'Manufacturing': 1, 'Wholesale & Retail': 0, 'Information & Communication': 3, 'Finance & Insurance': 1, 'Professional & Scientific': 3, 'Administrative & Real Estate': 2, 'Other industries': 0}	want {'Information & Communication': 3, 'Professional & Scientific': 3, 'Administrative & Real Estate': 2, 'Manufacturing': 1, 'Finance & Insurance': 1, 'Wholesale & Retail': 0, 'Other industries': 0}
+PASSED	default run: adopters by group	got {'innovation': 2, 'core': 2, 'talent': 6}	want {'innovation': 2, 'core': 2, 'talent': 6}
+PASSED	default run: AI employers in postings	got 9	want 9
+PASSED	Alpha keeps its unconsolidated sector	got ('innovation', 'Information & Communication')	want ('innovation', 'Information & Communication')
+PASSED	Iota resolved to the postcode match	got True	want True
+PASSED	switch: one AI skill a posting adds the retailer, the media firm and the insurer	got 13	want 13
+PASSED	switch: two AI skills of one group add the insurer	got 11	want 11
+PASSED	switch: exact skill names lose the keyword inside a longer skill	got 9	want 9
+PASSED	switch: without the 'surname, first name' rule the individual matches a firm	got 11	want 11
+PASSED	switch: no fuzzy matching loses the misspelt lab	got 9	want 9
+PASSED	planted error caught: multiple matches kept	got caught	want caught
+PASSED	planted error caught: NACE filter left out	got caught	want caught
+PASSED	planted error caught: legal forms kept in names (wrong merge key)	got caught	want caught
+PASSED	planted error caught: consolidated account kept first	got caught	want caught
+PASSED	planted error caught: blank employer names kept	got caught	want caught
+PASSED	planted error caught: firm in two sources counted twice	got caught	want caught
+PASSED	planted error caught: AI skills summed over an employer's postings, not per posting	got caught	want caught
+PASSED	planted error caught: Jaro-Winkler threshold lowered to 0.90	got caught	want caught
+PASSED	planted error caught: 2019 record replaced by the latest year	got caught	want caught

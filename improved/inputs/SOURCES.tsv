@@ -1,0 +1,6 @@
+file	holder and public address	date	sha256
+ipr.csv	OECD STI Micro-data Lab, IP database (oe.cd/ipstats), July 2020 extract, built on PATSTAT (purchase); not public	not obtained	-
+glassai.csv	GlassAI web-reading file delivered to the OECD, January 2021; not public	not obtained	-
+postings.csv	Lightcast (formerly Burning Glass) UK postings 2012-20, February 2021 extract; licence	not obtained	-
+orbis.csv	Orbis 2.2020, Bureau van Dijk (Moody's); licence	not obtained	-
+baruffaldi2020.pdf	Baruffaldi et al. (2020), OECD STI Working Paper 2020/05, Annex Table C.1 (pages 66-67), https://doi.org/10.1787/5f65ff7e-en; public and free; the OECD site refuses scripts, save it through a browser	the copy saved for another improvement of the census project on 2026-12-23 (used in place)	1d4d995d379eaeb62a2fbe97027c096474451cd7bbb2895c241e6c904d35ab26
