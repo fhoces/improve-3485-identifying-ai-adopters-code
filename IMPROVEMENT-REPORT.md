@@ -5,8 +5,8 @@
 | Study | Identifying and characterising AI adopters: A novel approach based on big data |
 | Authors | Flavio Calvino, Lea Samek, Mariagrazia Squicciarini and Cody Morris, 2022 |
 | Version used | OECD Science, Technology and Industry Working Paper 2022/06, https://doi.org/10.1787/154981d7-en |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 4 of 7: code of ours from the paper, from the four record files to Figure 4.1; mark "our code, never run on the authors' data" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 3 of 6: code of ours from the paper, from the four record files to Figure 4.1; mark "our code, never run on the authors' data" |
 | Date | 28 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 4.76 dollars at API list prices: 1.96 for the searches, the code and its checks and 2.80 for the second check and this repository |
